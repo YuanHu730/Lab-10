@@ -36,12 +36,21 @@ class UserController extends Controller
         ])) {
             $request->session()->regenerate(); //prevent session fixation attacks 
             // redirect to login page after authentication passed
-            return redirect()->intended('/');
+            return redirect()->intended('/page1');
+        } else {
+            // return redirect()->intended('/page1');
+            return redirect('/page1')->withErrors([
+                'loginError' => 'The provided credentials do not match our records.',
+            ]);
         }
+    }
 
-        return redirect('/')->withErrors([
-            'loginError' => 'You are not authenticated.',
-        ]);
+    public function logout(Request $request)
+    {
+        // log out the user
+        auth()->logout();
+        // redirect to login page
+        return redirect('/');
     }
 
 }

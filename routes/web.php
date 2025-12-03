@@ -13,3 +13,8 @@ Route::get('/register', function () {
 
 Route::post('/login', [UserController::class, 'login']);
 Route::post('/register', [UserController::class, 'register']);
+Route::post('/logout', [UserController::class, 'logout']);
+
+Route::get('/page1', function () {
+    return view('page1');
+});
